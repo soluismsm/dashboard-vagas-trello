@@ -1,0 +1,7 @@
+[project]
+name = "dashboard-vagas-trello"
+version = "0.1.0"
+description = "Projeto de extração de dados do Trello para dashboard de vagas"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
