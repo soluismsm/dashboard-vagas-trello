@@ -5,8 +5,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Acessar as variáveis de ambiente do Trello
-TRELLO_API_KEY = os.getenv("TRELLO_API_KEY")
-TRELLO_TOKEN = os.getenv("TRELLO_TOKEN")
+TRELLO_API_KEY = os.getenv("TRELLO_API_KEY", "")
+TRELLO_TOKEN = os.getenv("TRELLO_TOKEN", "")
 
 # Nome do quadro do Trello
 TRELLO_BOARD_ID = os.getenv("TRELLO_BOARD_ID", None)
