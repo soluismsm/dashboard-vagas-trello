@@ -9,7 +9,7 @@ from trello import Trello
 
 def extrair_dados(quadro: Trello) -> None:
     """Extrai dados do Trello e salva em arquivos CSV."""
-    colunas_cartoes = ["id", "idList", "idLabels", "dateLastActivity", "desc", "name", "url"]
+    colunas_cartoes = ["id", "idList", "dateLastActivity", "desc", "name", "url"]
     colunas_etiquetas_cartoes = ["id", "idLabels"]
 
     cartoes_json = quadro.obter_cartoes()
