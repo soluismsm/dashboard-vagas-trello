@@ -19,7 +19,7 @@ def criar_arquivo_csv(nome: str, objeto_trello: dict, colunas: list[str] | None 
             etiquetas = row["idLabels"]
             if etiquetas:
                 for etiqueta_id in etiquetas:
-                    linhas.append({"cartao_id": cartao_id, "etiqueta_id": etiqueta_id})
+                    linhas.append({"id_cartao": cartao_id, "id_etiqueta": etiqueta_id})
         df_expandido = pd.DataFrame(linhas)
         df_expandido.to_csv(arquivo_csv, index=False, sep=";", quoting=1, encoding="utf8")
     else:
