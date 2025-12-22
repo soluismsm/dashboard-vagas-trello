@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 
@@ -10,6 +11,10 @@ TRELLO_TOKEN = os.getenv("TRELLO_TOKEN", "")
 
 # Nome do quadro do Trello
 TRELLO_BOARD_ID = os.getenv("TRELLO_BOARD_ID", None)
+
+# Pasta de saída dos dados extraídos via API
+PROJECT_DIR = Path(__file__).parent.parent.parent
+DATA_DIR = PROJECT_DIR / "data"
 
 
 def validar_credenciais_trello() -> bool:

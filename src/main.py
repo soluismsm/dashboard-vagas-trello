@@ -1,4 +1,5 @@
 import json
+from pprint import pp
 from tarfile import NUL
 
 import requests
@@ -10,6 +11,7 @@ from config.settings import (
     TRELLO_TOKEN,
     validar_credenciais_trello,
 )
+from extracao import extrair_dados
 from trello import Trello
 
 
@@ -19,16 +21,10 @@ def main() -> None:
     if validar_credenciais_trello():
         logger.info("Credenciais do Trello validadas com sucesso.")
 
-    # Com BOARD_ID
     trello_vagas = Trello(api_key=TRELLO_API_KEY, token=TRELLO_TOKEN, board_id=TRELLO_BOARD_ID)
-    # Sem BOARD_ID
-    trello_vagas2 = Trello(api_key=TRELLO_API_KEY, token=TRELLO_TOKEN)
 
-    logger.info("Obtendo quadros do Trello com BOARD_ID...")
-    trello_vagas.obter_quadros()
-
-    logger.info("Obtendo quadros do Trello sem BOARD_ID...")
-    trello_vagas2.obter_quadros()
+    logger.info("Extraindo dados do Trello...")
+    extrair_dados(trello_vagas)
 
 
 if __name__ == "__main__":
